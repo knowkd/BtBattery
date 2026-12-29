@@ -51,6 +51,9 @@ class BatteryMonitorService : Service() {
         const val KEY_KEEP_ALIVE = "keep_alive_enabled"
         const val KEY_USER_STOPPED = "user_manually_stopped"
 
+        const val KEY_OFFSET_X = "overlay_offset_x"
+        const val KEY_OFFSET_Y = "overlay_offset_y"
+
         const val STYLE_BADGE = 0
         const val STYLE_RING = 1
         const val STYLE_BATTERY = 2
