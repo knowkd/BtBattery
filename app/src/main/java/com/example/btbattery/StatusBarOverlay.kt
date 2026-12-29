@@ -144,7 +144,7 @@ internal class StatusBarOverlay(private val context: Context) {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = target.x + 116
+            x = target.x + 112
             y = 6
             alpha = touchOpacity
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
