@@ -37,10 +37,10 @@ internal class StatusBarOverlay(private val context: Context) {
 
         previewActive = preview
         val label = when {
-            level != null && stale -> "~$level"
+            level != null && stale -> "$level"
             level != null -> "$level"
             preview -> "70"
-            else -> "–"
+            else -> ""
         }
         val metrics = context.resources.displayMetrics
         val geometry = StatusBarAccessibilityService.geometry
@@ -76,8 +76,8 @@ internal class StatusBarOverlay(private val context: Context) {
             icon?.visibility = if (hidden) View.INVISIBLE else View.VISIBLE
             when {
                 hidden -> "全屏时已隐藏"
-                label == "–" -> "状态栏 · 等待耳机上报"
-                stale -> "状态栏 · ~ 表示上次电量"
+                label == "–" -> "状态栏"
+                stale -> "状态栏"
                 else -> "已在状态栏显示"
             }
         } catch (_: WindowManager.BadTokenException) {
