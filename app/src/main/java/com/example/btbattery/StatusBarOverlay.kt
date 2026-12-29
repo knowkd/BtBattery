@@ -37,10 +37,10 @@ internal class StatusBarOverlay(private val context: Context) {
 
         previewActive = preview
         val label = when {
-            level != null && stale -> "~$level"
-            level != null -> "$level"
-            preview -> "70"
-            else -> "–"
+        level != null && stale -> "$level"
+        level != null -> "$level"
+        preview -> "70"
+        else -> ""
         }
         val metrics = context.resources.displayMetrics
         val geometry = StatusBarAccessibilityService.geometry
