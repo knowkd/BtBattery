@@ -126,7 +126,7 @@ class MainActivity : AppCompatActivity() {
         btnOverlayPerm.setOnLongClickListener {
     val density = resources.displayMetrics.density
     val maxPx = (400 * density).toInt()
-    val stepPx = (10 * density).toInt()
+    val stepPx = 1
 
     val seekX = android.widget.SeekBar(this).apply {
         max = (maxPx * 2) / stepPx
@@ -305,7 +305,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun refreshSystemSettings() {
-        btnOverlayPerm.text = if (Settings.canDrawOverlays(this)) "已允许悬浮窗" else "授予悬浮窗权限"
+        btnOverlayPerm.text = if (Settings.canDrawOverlays(this)) "已允许悬浮窗,长按设置位置" else "授予悬浮窗权限"
         btnAccessibilityPerm.text = if (StatusBarAccessibilityService.connected) {
             "已启用状态栏对齐"
         } else {
