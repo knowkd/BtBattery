@@ -123,6 +123,77 @@ class MainActivity : AppCompatActivity() {
         btnOverlayPerm.setOnClickListener {
             openSetting(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:$packageName")))
         }
+        btnOverlayPerm.setOnLongClickListener {
+    val density = resources.displayMetrics.density
+    val maxPx = (400 * density).toInt()
+    val stepPx = (10 * density).toInt()
+
+    val seekX = android.widget.SeekBar(this).apply {
+        max = (maxPx * 2) / stepPx
+        progress = (prefs.getInt(BatteryMonitorService.KEY_OFFSET_X, 0) + maxPx) / stepPx
+    }
+    val seekY = android.widget.SeekBar(this).apply {
+        max = maxPx / stepPx
+        progress = prefs.getInt(BatteryMonitorService.KEY_OFFSET_Y, 0) / stepPx
+    }
+
+    val tvX = android.widget.TextView(this).apply {
+        text = "X 偏移（左右）：${prefs.getInt(BatteryMonitorService.KEY_OFFSET_X, 0)}"
+    }
+    val tvY = android.widget.TextView(this).apply {
+        text = "Y 偏移（上下）：${prefs.getInt(BatteryMonitorService.KEY_OFFSET_Y, 0)}"
+    }
+
+    fun saveAndRefresh() {
+        val ox = (seekX.progress * stepPx) - maxPx
+        val oy = seekY.progress * stepPx
+        prefs.edit()
+            .putInt(BatteryMonitorService.KEY_OFFSET_X, ox)
+            .putInt(BatteryMonitorService.KEY_OFFSET_Y, oy)
+            .apply()
+        refreshWhileRunning()
+    }
+
+    seekX.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+        override fun onProgressChanged(sb: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
+            if (fromUser) {
+                val ox = (progress * stepPx) - maxPx
+                tvX.text = "X 偏移（左右）：$ox"
+                saveAndRefresh()
+            }
+        }
+        override fun onStartTrackingTouch(sb: android.widget.SeekBar?) {}
+        override fun onStopTrackingTouch(sb: android.widget.SeekBar?) {}
+    })
+
+    seekY.setOnSeekBarChangeListener(object : android.widget.SeekBar.OnSeekBarChangeListener {
+        override fun onProgressChanged(sb: android.widget.SeekBar?, progress: Int, fromUser: Boolean) {
+            if (fromUser) {
+                val oy = progress * stepPx
+                tvY.text = "Y 偏移（上下）：$oy"
+                saveAndRefresh()
+            }
+        }
+        override fun onStartTrackingTouch(sb: android.widget.SeekBar?) {}
+        override fun onStopTrackingTouch(sb: android.widget.SeekBar?) {}
+    })
+
+    val container = android.widget.LinearLayout(this).apply {
+        orientation = android.widget.LinearLayout.VERTICAL
+        setPadding(60, 40, 60, 20)
+        addView(tvX)
+        addView(seekX)
+        addView(tvY)
+        addView(seekY)
+    }
+
+    androidx.appcompat.app.AlertDialog.Builder(this)
+        .setTitle("拖动调整贴片位置")
+        .setView(container)
+        .setPositiveButton("完成", null)
+        .show()
+    true
+        }
         btnAccessibilityPerm.setOnClickListener { openSetting(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
 
         val switchOverlay = findViewById<SwitchMaterial>(R.id.switchOverlay)
