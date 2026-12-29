@@ -144,8 +144,13 @@ internal class StatusBarOverlay(private val context: Context) {
             PixelFormat.TRANSLUCENT
         ).apply {
             gravity = Gravity.TOP or Gravity.START
-            x = target.x + 105
-            y = 7
+            val prefs = context.getSharedPreferences(BatteryMonitorService.PREFS_NAME, Context.MODE_PRIVATE)
+            val offsetX = prefs.getInt(BatteryMonitorService.KEY_OFFSET_X, 0)
+            val offsetY = prefs.getInt(BatteryMonitorService.KEY_OFFSET_Y, 0)
+
+            gravity = Gravity.TOP or Gravity.START
+            x = target.x + offsetX
+            y = offsetY
             alpha = touchOpacity
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 setFitInsetsTypes(0)
